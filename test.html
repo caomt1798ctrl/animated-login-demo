@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated Login</title>
+    <!-- Primary stylesheet: contains layout, visuals and animations. -->
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <!--
+      Decorative blurred background layer. Kept separate from content so
+      it can be animated independently in CSS without affecting layout.
+    -->
+    <div class="bg"></div>
+
+    <!--
+      Main centered area. All interactive, semantic content lives inside
+      the <main> and <section> elements. This keeps the page accessible
+      and provides clear landmarks for screen readers.
+    -->
+    <main class="center">
+      <section class="card" aria-labelledby="welcome">
+        <!-- Short brand / icon. Replace with SVG or image if desired. -->
+        <div class="brand">🔐</div>
+        <h1 id="welcome">Welcome back</h1>
+        <p class="muted">Sign in to continue to your account</p>
+
+        <!--
+          Note: `novalidate` is set so we can provide custom validation UI.
+          The form is client-side only in this demo; replace the submit
+          handler with a fetch() call to integrate with a backend.
+        -->
+        <form id="loginForm" class="form" novalidate>
+          <div class="field">
+            <!--
+              Email input
+              - `id`/`for` link label and input for accessibility.
+              - `type="email"` hints built-in browser validation and brings
+                the appropriate keyboard on mobile devices.
+              - `required` prevents native form submission without content,
+                but `novalidate` on the form disables automatic browser
+                validation UI — we validate and show messages with JS.
+            -->
+            <input id="email" name="email" type="email" required />
+            <label for="email">Email</label>
+            <!--
+              `.error` span shows validation text. `aria-live="polite"`
+              informs assistive tech to announce updates without interrupting.
+            -->
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <!--
+              Password input
+              - `minlength` provides a client-side hint; server must also
+                validate for security.
+              - `togglePwd` button switches `type` between `password` and
+                `text` for usability. JS keeps `aria-pressed` in sync so
+                screen readers reflect the toggle state.
+            -->
+            <input id="password" name="password" type="password" minlength="6" required />
+            <label for="password">Password</label>
+            <!-- Toggle visibility button is keyboard-focusable; JS updates aria-pressed. -->
+            <button type="button" class="toggle" id="togglePwd" aria-label="Show password" aria-pressed="false">Show</button>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <!--
+            Submit button
+            - `id="submitBtn"` is used by JS to toggle loading state.
+            - `.spinner` is purely presentational (`aria-hidden="true"`).
+            - Keep visible text `Sign in` for screen-reader clarity.
+          -->
+          <button id="submitBtn" class="btn" type="submit">
+            <span class="btn-text">Sign in</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="small muted">Demo only — no backend. Submitting simulates a login.</p>
+      </section>
+    </main>
+
+    <!--
+      Fullscreen success overlay shown after simulated login. Hidden by default
+      to avoid being announced by screen readers until toggled visible by JS.
+    -->
+    <div id="success" class="success" hidden>
+      <svg class="check" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="25" fill="none" />
+        <path fill="none" d="M14 27 L22 34 L38 16" />
+      </svg>
+      <p>Signed in</p>
+    </div>
+
+    <!-- Application behavior: validation, simulated submission, animations control. -->
+    <script src="script.js"></script>
+  </body>
+</html>
